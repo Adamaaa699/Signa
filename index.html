@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signa — Signatures email professionnelles en 2 minutes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF1F0; --panel:#fff; --field:#F6F8F8; --ink:#16201E; --muted:#6A7672; --faint:#A4AEAB;
+    --line:#E3E8E6; --lineSoft:#F0F3F2;
+    --accent:#0F766E; --accentSoft:#DBF1EE; --accentDark:#0B5C56;
+    --shadow:0 1px 2px rgba(16,32,30,.04),0 10px 30px rgba(16,32,30,.06);
+    --fD:'Plus Jakarta Sans',system-ui,sans-serif; --fB:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--fB);-webkit-font-smoothing:antialiased}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#D2DAD8;border-radius:10px}
+  button{font-family:var(--fB);cursor:pointer}
+  input,select,textarea{font-family:var(--fB)}
+
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:38px;height:38px;border-radius:11px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 18px rgba(15,118,110,.35)}
+  .brand .mk svg{width:21px;height:21px}
+  .brand h1{font-family:var(--fD);font-size:18px;font-weight:700;letter-spacing:-.4px}
+  .brand p{font-size:11.5px;color:var(--muted)}
+  .acts{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:600;transition:.15s}
+  .btn svg{width:15px;height:15px}
+  .btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accentDark)}
+  .btn-g{background:var(--field);color:var(--ink);border:1px solid var(--line)}.btn-g:hover{border-color:var(--accent)}
+
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:0;align-items:start}
+  @media(max-width:1000px){.layout{grid-template-columns:1fr}}
+  .editor{padding:22px 24px;max-height:calc(100vh - 64px);overflow-y:auto}
+  @media(max-width:1000px){.editor{max-height:none}}
+  .group{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .group h2{font-family:var(--fD);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .group h2 svg{width:15px;height:15px;color:var(--accent)}
+  label{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-bottom:5px}
+  .fld{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;background:var(--field);color:var(--ink);outline:none;transition:.15s}
+  .fld:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accentSoft)}
+  .row{margin-bottom:11px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tip{font-size:11px;color:var(--faint);margin-top:7px;line-height:1.5}
+
+  .templates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tpl{border:1px solid var(--line);background:var(--field);border-radius:11px;padding:12px;text-align:left;transition:.15s}
+  .tpl:hover{border-color:var(--accent)}
+  .tpl.on{border-color:var(--accent);background:var(--accentSoft);box-shadow:0 0 0 2px var(--accent)}
+  .tpl .tn{font-family:var(--fD);font-size:13.5px;font-weight:700}
+  .tpl .td{font-size:11px;color:var(--muted);margin-top:2px}
+
+  .colors{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .colors button{width:28px;height:28px;border-radius:8px;border:2px solid transparent}
+  .colors button.on{border-color:var(--ink)}
+  .colors input[type=color]{width:34px;height:30px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+
+  .preview-wrap{padding:26px;display:flex;justify-content:center}
+  .mail{width:100%;max-width:680px}
+  .mail-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .mail-head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--lineSoft);background:var(--field)}
+  .mail-head .av{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fD);font-weight:700;font-size:14px}
+  .mail-head .mt{font-size:13px;font-weight:600}.mail-head .ms{font-size:11.5px;color:var(--muted)}
+  .mail-body{padding:26px 28px;color:#3a3a3a;font-size:14px;line-height:1.7}
+  .mail-body .greet{margin-bottom:14px}
+  .sig-zone{border-top:1px dashed var(--line);margin-top:22px;padding-top:20px}
+  .copybar{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.3s;z-index:50;display:flex;align-items:center;gap:9px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .toast svg{width:17px;height:17px;color:#4ADE80}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">
+    <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5V21h3.5L17 10.5 13.5 7 3 17.5z"/><path d="M14.5 6 18 9.5"/></svg></div>
+    <div><h1>Signa</h1><p>Signatures email professionnelles</p></div>
+  </div>
+  <div class="acts">
+    <button class="btn btn-g" id="btnHtml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg> Copier le code HTML</button>
+    <button class="btn btn-p" id="btnCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copier la signature</button>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- EDITOR -->
+  <div class="editor">
+    <div class="group">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Modèle</h2>
+      <div class="templates" id="templates"></div>
+    </div>
+
+    <div class="group">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 12 0v1"/></svg> Vos informations</h2>
+      <div class="r2 row"><div><label>Prénom & nom</label><input class="fld" data-k="name"></div><div><label>Poste</label><input class="fld" data-k="role"></div></div>
+      <div class="row"><label>Entreprise</label><input class="fld" data-k="company"></div>
+      <div class="row"><label>Accroche (optionnel)</label><input class="fld" data-k="tagline" placeholder="Ex : Création de sites web sur mesure"></div>
+      <div class="r2 row"><div><label>Téléphone</label><input class="fld" data-k="phone"></div><div><label>Email</label><input class="fld" data-k="email"></div></div>
+      <div class="r2 row"><div><label>Site web</label><input class="fld" data-k="website"></div><div><label>Ville</label><input class="fld" data-k="address"></div></div>
+    </div>
+
+    <div class="group">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15l-5-5L5 21"/><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/></svg> Logo & photo</h2>
+      <div class="row"><label>Logo (URL hébergée — recommandé)</label><input class="fld" data-k="logoUrl" placeholder="https://...logo.png"></div>
+      <div class="row"><label>ou importer un logo</label><input type="file" accept="image/*" id="logoFile" class="fld" style="padding:6px"></div>
+      <div class="row"><label>Photo de profil (URL, optionnel)</label><input class="fld" data-k="photoUrl" placeholder="https://...photo.jpg"></div>
+      <div class="tip">📌 Pour que le logo s'affiche chez tous vos contacts, hébergez-le en ligne (ex : sur votre site) et collez son URL. Un logo importé fonctionne pour l'aperçu mais peut être bloqué par certaines messageries.</div>
+    </div>
+
+    <div class="group">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Liens</h2>
+      <div class="r2 row"><div><label>LinkedIn (URL)</label><input class="fld" data-k="linkedin" placeholder="https://linkedin.com/in/..."></div><div><label>Instagram (URL)</label><input class="fld" data-k="instagram"></div></div>
+    </div>
+
+    <div class="group">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2c0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2a2 2 0 0 1 2-2h2.5a4.5 4.5 0 0 0 4.5-4.5C22 5.5 17.5 2 12 2z"/></svg> Couleur</h2>
+      <div class="colors" id="colors"></div>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-wrap">
+    <div class="mail">
+      <div class="mail-card">
+        <div class="mail-head">
+          <div class="av" id="mailAv">A</div>
+          <div><div class="mt" id="mailName">Nouveau message</div><div class="ms">à : client@exemple.com</div></div>
+        </div>
+        <div class="mail-body">
+          <div class="greet">Bonjour,<br><br>Merci pour votre message, je reviens vers vous très vite.<br><br>Bien cordialement,</div>
+          <div class="sig-zone"><div id="sig"></div></div>
+        </div>
+      </div>
+      <div class="copybar">
+        <button class="btn btn-p" id="btnCopy2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copier la signature</button>
+        <button class="btn btn-g" id="btnDl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Télécharger (.html)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg><span id="toastMsg">Copié !</span></div>
+
+<script>
+const ACCENTS=["#0F766E","#4F46E5","#2563EB","#DC2626","#D97706","#7C3AED","#DB2777","#0A0A0A"];
+const DEFAULT={
+  template:"modern", name:"Camille Laurent", role:"Designer & Développeuse Web", company:"Studio Lumen",
+  tagline:"Création de sites web sur mesure", phone:"+33 6 12 34 56 78", email:"camille@studiolumen.fr",
+  website:"www.studiolumen.fr", address:"Toulouse, France", linkedin:"https://linkedin.com/in/camille", instagram:"",
+  logoUrl:"", logoData:"", photoUrl:"", accent:"#0F766E"
+};
+let S=load()||JSON.parse(JSON.stringify(DEFAULT));
+
+function load(){try{const s=localStorage.getItem("signa");return s?JSON.parse(s):null;}catch(e){return null;}}
+function save(){try{localStorage.setItem("signa",JSON.stringify(S));}catch(e){}}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function initials(n){return (n||"A").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();}
+function logoSrc(){return S.logoUrl||S.logoData||"";}
+
+const TEMPLATES=[
+  {id:"modern",name:"Moderne",desc:"Image + barre colorée"},
+  {id:"minimal",name:"Minimal",desc:"Texte épuré, accent"},
+  {id:"corporate",name:"Corporate",desc:"Logo en haut, classique"},
+  {id:"compact",name:"Compact",desc:"Photo ronde, dense"}
+];
+
+/* ---- Génération de la signature (HTML email : tables + polices sûres) ---- */
+function link(txt,href,color,bold){if(!txt)return "";const h=href?` href="${esc(href)}"`:"";return `<a${h} style="color:${color};text-decoration:none;${bold?'font-weight:600;':''}">${esc(txt)}</a>`;}
+function socials(a){
+  const parts=[];
+  if(S.linkedin)parts.push(`<a href="${esc(S.linkedin)}" style="color:${a};text-decoration:none;font-weight:600;">LinkedIn</a>`);
+  if(S.instagram)parts.push(`<a href="${esc(S.instagram)}" style="color:${a};text-decoration:none;font-weight:600;">Instagram</a>`);
+  if(S.website)parts.push(`<a href="https://${esc(S.website.replace(/^https?:\/\//,''))}" style="color:${a};text-decoration:none;font-weight:600;">Site web</a>`);
+  return parts.join(`<span style="color:#cfd6d4;"> &nbsp;•&nbsp; </span>`);
+}
+function contactLines(a){
+  const F="font:13px Arial,Helvetica,sans-serif;color:#555;";
+  let h="";
+  if(S.phone)h+=`<div style="${F}padding:1px 0;">📞 ${esc(S.phone)}</div>`;
+  if(S.email)h+=`<div style="${F}padding:1px 0;">✉️ <a href="mailto:${esc(S.email)}" style="color:#555;text-decoration:none;">${esc(S.email)}</a></div>`;
+  if(S.address)h+=`<div style="${F}padding:1px 0;">📍 ${esc(S.address)}</div>`;
+  return h;
+}
+function sigHTML(){
+  const a=S.accent, L=logoSrc();
+  const nameH=`<div style="font:700 19px Arial,Helvetica,sans-serif;color:#1a1a1a;">${esc(S.name)||"Votre Nom"}</div>`;
+  const roleH=`<div style="font:13px Arial,Helvetica,sans-serif;color:${a};font-weight:600;padding-top:2px;">${esc(S.role)}${S.company?` <span style="color:#888;font-weight:400;">· ${esc(S.company)}</span>`:""}</div>`;
+  const tagH=S.tagline?`<div style="font:12px Arial,Helvetica,sans-serif;color:#999;padding-top:3px;font-style:italic;">${esc(S.tagline)}</div>`:"";
+  const socH=socials(a)?`<div style="padding-top:9px;font:12px Arial,Helvetica,sans-serif;">${socials(a)}</div>`:"";
+
+  if(S.template==="modern"){
+    const img=S.photoUrl?`<img src="${esc(S.photoUrl)}" width="72" height="72" style="border-radius:50%;display:block;object-fit:cover;" alt="">`:(L?`<img src="${esc(L)}" width="92" style="display:block;max-width:92px;height:auto;" alt="">`:`<div style="width:72px;height:72px;border-radius:50%;background:${a};color:#fff;font:700 26px Arial;text-align:center;line-height:72px;">${initials(S.name)}</div>`);
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;"><tr>
+      <td style="vertical-align:top;padding-right:18px;">${img}</td>
+      <td style="vertical-align:top;border-left:3px solid ${a};padding-left:18px;">${nameH}${roleH}${tagH}<div style="padding-top:9px;">${contactLines(a)}</div>${socH}</td>
+    </tr></table>`;
+  }
+  if(S.template==="minimal"){
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;"><tr>
+      <td style="border-left:3px solid ${a};padding-left:16px;">${nameH}${roleH}${tagH}
+      <div style="padding-top:9px;font:13px Arial,Helvetica,sans-serif;color:#555;">${[S.phone?'📞 '+esc(S.phone):'',S.email?'✉️ '+esc(S.email):''].filter(Boolean).join('&nbsp;&nbsp;·&nbsp;&nbsp;')}</div>
+      ${S.address?`<div style="font:13px Arial,Helvetica,sans-serif;color:#555;padding-top:2px;">📍 ${esc(S.address)}</div>`:""}${socH}</td></tr></table>`;
+  }
+  if(S.template==="corporate"){
+    const top=L?`<img src="${esc(L)}" width="120" style="display:block;max-width:120px;height:auto;margin-bottom:10px;" alt="">`:`<div style="font:800 20px Arial;color:${a};margin-bottom:8px;">${esc(S.company)||esc(S.name)}</div>`;
+    return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;"><tr><td>
+      ${top}
+      <div style="border-top:2px solid ${a};padding-top:10px;">${nameH}${roleH}${tagH}
+      <table cellpadding="0" cellspacing="0" border="0" style="padding-top:9px;"><tr>
+        <td style="vertical-align:top;padding-right:22px;">${contactLines(a)}</td>
+      </tr></table>${socH}</div></td></tr></table>`;
+  }
+  // compact
+  const img=S.photoUrl?`<img src="${esc(S.photoUrl)}" width="56" height="56" style="border-radius:50%;display:block;object-fit:cover;" alt="">`:(L?`<img src="${esc(L)}" width="72" style="display:block;max-width:72px;height:auto;" alt="">`:`<div style="width:56px;height:56px;border-radius:50%;background:${a};color:#fff;font:700 20px Arial;text-align:center;line-height:56px;">${initials(S.name)}</div>`);
+  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;"><tr>
+    <td style="vertical-align:middle;padding-right:14px;">${img}</td>
+    <td style="vertical-align:middle;">
+      <div style="font:700 16px Arial;color:#1a1a1a;">${esc(S.name)||"Votre Nom"}</div>
+      <div style="font:12px Arial;color:${a};font-weight:600;">${esc(S.role)}${S.company?` · ${esc(S.company)}`:""}</div>
+      <div style="font:12px Arial;color:#666;padding-top:4px;">${[S.phone?esc(S.phone):'',S.email?esc(S.email):''].filter(Boolean).join('&nbsp;·&nbsp;')}</div>
+      ${socials(a)?`<div style="padding-top:5px;font:12px Arial;">${socials(a)}</div>`:""}
+    </td></tr></table>`;
+}
+
+/* ---- Rendu ---- */
+function renderTemplates(){document.getElementById("templates").innerHTML=TEMPLATES.map(t=>`<button class="tpl ${S.template===t.id?'on':''}" data-t="${t.id}"><div class="tn">${t.name}</div><div class="td">${t.desc}</div></button>`).join("");
+  document.querySelectorAll(".tpl").forEach(b=>b.onclick=()=>{S.template=b.dataset.t;renderTemplates();renderPreview();save();});}
+function renderColors(){const c=document.getElementById("colors");c.innerHTML=ACCENTS.map(col=>`<button data-c="${col}" class="${S.accent===col?'on':''}" style="background:${col}"></button>`).join("")+`<input type="color" id="customCol" value="${S.accent}">`;
+  c.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.accent=b.dataset.c;document.documentElement.style.setProperty("--accent",S.accent);renderColors();renderPreview();save();});
+  document.getElementById("customCol").oninput=e=>{S.accent=e.target.value;document.documentElement.style.setProperty("--accent",S.accent);renderColors();renderPreview();save();};}
+function renderPreview(){
+  document.getElementById("sig").innerHTML=sigHTML();
+  document.getElementById("mailAv").textContent=initials(S.name);
+  document.getElementById("mailName").textContent=(S.name||"Nouveau message");
+}
+function bindFields(){document.querySelectorAll("[data-k]").forEach(el=>{const v=S[el.dataset.k];if(v!==undefined)el.value=v;el.addEventListener("input",()=>{S[el.dataset.k]=el.value;renderPreview();save();});});}
+
+/* ---- Copie ---- */
+function toast(msg){const t=document.getElementById("toast");document.getElementById("toastMsg").textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400);}
+function copySignature(){
+  const el=document.getElementById("sig");
+  const range=document.createRange();range.selectNodeContents(el);
+  const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+  let ok=false;try{ok=document.execCommand("copy");}catch(e){}
+  sel.removeAllRanges();
+  if(ok)toast("Signature copiée ! Collez-la dans Gmail ou Outlook (Ctrl+V)");
+  else{ // fallback API
+    try{const blob=new Blob([sigHTML()],{type:"text/html"});navigator.clipboard.write([new ClipboardItem({"text/html":blob})]).then(()=>toast("Signature copiée !"));}
+    catch(e){toast("Utilisez « Copier le code HTML »");}
+  }
+}
+document.getElementById("btnCopy").onclick=copySignature;
+document.getElementById("btnCopy2").onclick=copySignature;
+document.getElementById("btnHtml").onclick=()=>{const html=sigHTML();(navigator.clipboard?navigator.clipboard.writeText(html):Promise.reject()).then(()=>toast("Code HTML copié !")).catch(()=>{const ta=document.createElement("textarea");ta.value=html;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Code HTML copié !");});};
+document.getElementById("btnDl").onclick=()=>{const blob=new Blob(["<!DOCTYPE html><html><body>"+sigHTML()+"</body></html>"],{type:"text/html"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="signature.html";a.click();URL.revokeObjectURL(a.href);toast("Signature téléchargée");};
+document.getElementById("logoFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logoData=r.result;renderPreview();save();};r.readAsDataURL(f);};
+
+/* ---- Init ---- */
+document.documentElement.style.setProperty("--accent",S.accent);
+bindFields();renderTemplates();renderColors();renderPreview();
+</script>
+</body>
+</html>
